@@ -1,0 +1,168 @@
+{
+ "note": "stack3 test seed 119 as laid out at ad4420a, before the block bands were narrowed: A waits holding its block where C carries the large one in.",
+ "layout": {
+  "arms": [
+   {
+    "name": "A",
+    "pos": [
+     -0.22,
+     0.2,
+     0.0
+    ],
+    "yaw": 0.0,
+    "home": [
+     1.309,
+     -0.56,
+     -0.85,
+     0.0,
+     -1.56
+    ]
+   },
+   {
+    "name": "B",
+    "pos": [
+     0.0,
+     0.42,
+     0.0
+    ],
+    "yaw": -1.5708,
+    "home": [
+     1.50098,
+     -0.56,
+     -0.85,
+     0.0,
+     -1.56
+    ]
+   },
+   {
+    "name": "C",
+    "pos": [
+     0.22,
+     0.2,
+     0.0
+    ],
+    "yaw": 3.14159,
+    "home": [
+     -1.309,
+     -0.56,
+     -0.85,
+     0.0,
+     -1.56
+    ]
+   }
+  ],
+  "objects": [
+   {
+    "name": "big_block",
+    "half_size": [
+     0.018,
+     0.018,
+     0.012
+    ],
+    "pos": [
+     0.11199,
+     0.03662,
+     0.0121
+    ],
+    "yaw": -0.37669,
+    "mass": 0.01866,
+    "rgba": [
+     0.95,
+     0.55,
+     0.1,
+     1.0
+    ],
+    "label": "large orange block"
+   },
+   {
+    "name": "mid_block",
+    "half_size": [
+     0.015,
+     0.015,
+     0.011
+    ],
+    "pos": [
+     -0.09582,
+     0.06314,
+     0.0111
+    ],
+    "yaw": 0.58888,
+    "mass": 0.01188,
+    "rgba": [
+     0.2,
+     0.7,
+     0.3,
+     1.0
+    ],
+    "label": "medium green block"
+   },
+   {
+    "name": "small_block",
+    "half_size": [
+     0.013,
+     0.013,
+     0.01
+    ],
+    "pos": [
+     -0.16481,
+     0.38358,
+     0.0101
+    ],
+    "yaw": -0.56566,
+    "mass": 0.00811,
+    "rgba": [
+     0.55,
+     0.3,
+     0.8,
+     1.0
+    ],
+    "label": "small purple block"
+   }
+  ],
+  "fixtures": [
+   {
+    "name": "pad",
+    "kind": "box",
+    "size": [
+     0.035,
+     0.035,
+     0.002
+    ],
+    "pos": [
+     0.0,
+     0.2,
+     0.002
+    ],
+    "rgba": [
+     0.62,
+     0.62,
+     0.66,
+     1.0
+    ],
+    "label": "grey square pad, 7 cm across"
+   }
+  ],
+  "zones": [
+   {
+    "name": "S",
+    "center": [
+     0.0,
+     0.2
+    ],
+    "half_size": [
+     0.06,
+     0.06
+    ],
+    "shared": true
+   }
+  ],
+  "table_center": [
+   0.0,
+   0.2
+  ],
+  "table_half_size": [
+   0.45,
+   0.35
+  ]
+ }
+}

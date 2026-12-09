@@ -1,0 +1,134 @@
+[
+  {
+    "id": "u_red_back_left_corner",
+    "scene": "lego",
+    "text": "红色那块按到底板左后角。",
+    "expect": ["connected(red_brick,green_baseplate)"],
+    "parts": [["red_brick", "green_baseplate", "back left"]],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_pink_left_green_right",
+    "scene": "lego2",
+    "text": "粉色积木插在底板左侧，绿色的插右侧。",
+    "expect": ["connected(pink_brick,white_baseplate)", "connected(green_brick,white_baseplate)"],
+    "parts": [["pink_brick", "white_baseplate", "left"], ["green_brick", "white_baseplate", "right"]],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_yellow_long_middle",
+    "scene": "lego3",
+    "text": "Could you put the yellow long brick right in the middle of the baseplate, please?",
+    "expect": ["connected(yellow_long_brick,white_baseplate)"],
+    "parts": [["yellow_long_brick", "white_baseplate", "middle"]],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_red_next_to_green_front",
+    "scene": "lego4",
+    "text": "绿色积木放底板前面，然后红色积木挨着它放，两块要贴在一起。",
+    "expect": ["connected(green_brick,blue_baseplate)", "connected(red_brick,blue_baseplate)"],
+    "parts": [["green_brick", "blue_baseplate", "front"]],
+    "beside": [["red_brick", "green_brick"]],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_yellow_on_blue_long_right",
+    "scene": "lego",
+    "text": "把蓝色长的那块放在底板右边，再把黄色那块摞到它上面。",
+    "expect": ["connected(blue_long_brick,green_baseplate)", "connected(yellow_brick,blue_long_brick)"],
+    "parts": [["blue_long_brick", "green_baseplate", "right"]],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_three_bricks_layout",
+    "scene": "lego",
+    "text": "帮我在底板上摆一下：红色放左前角，黄色放右前角，橙色那根长条靠后边放。",
+    "expect": ["connected(red_brick,green_baseplate)", "connected(yellow_brick,green_baseplate)", "connected(orange_long_brick,green_baseplate)"],
+    "parts": [["red_brick", "green_baseplate", "front left"], ["yellow_brick", "green_baseplate", "front right"], ["orange_long_brick", "green_baseplate", "back"]],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_red_corner_orange_edge",
+    "scene": "lego4",
+    "text": "Red brick in the back right corner of the baseplate, orange long one along the left edge.",
+    "expect": ["connected(red_brick,blue_baseplate)", "connected(orange_long_brick,blue_baseplate)"],
+    "parts": [["red_brick", "blue_baseplate", "back right"], ["orange_long_brick", "blue_baseplate", "left"]],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_all_three_bricks_anywhere",
+    "scene": "lego2",
+    "text": "把那三块乐高砖都按到白色底板上，放哪儿都行。",
+    "expect": ["connected(green_brick,white_baseplate)", "connected(pink_brick,white_baseplate)", "connected(red_long_brick,white_baseplate)"],
+    "parts": [],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_cube_in_dish_and_stack",
+    "scene": "lego3",
+    "text": "红色方块放进黑色盘子里。另外，把绿色积木叠在蓝色积木上面。",
+    "expect": ["on(red_cube,black_plate)", "connected(green_brick,blue_brick)"],
+    "parts": [],
+    "beside": [],
+    "stack": ["blue_brick", "green_brick"],
+    "stack_on": null,
+    "stack_order": "given"
+  },
+  {
+    "id": "u_blue_far_right_green_near",
+    "scene": "lego3",
+    "text": "麻烦把蓝色积木放到底板远端靠右的角上，绿色积木放在离我近的那一侧，谢谢。",
+    "expect": ["connected(blue_brick,white_baseplate)", "connected(green_brick,white_baseplate)"],
+    "parts": [["blue_brick", "white_baseplate", "back right"], ["green_brick", "white_baseplate", "front"]],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_long_center_pink_beside",
+    "scene": "lego2",
+    "text": "分两步来：先把红色长积木放在白底板正中央；然后把粉色积木紧贴着它放在旁边。",
+    "expect": ["connected(red_long_brick,white_baseplate)", "connected(pink_brick,white_baseplate)"],
+    "parts": [["red_long_brick", "white_baseplate", "middle"]],
+    "beside": [["pink_brick", "red_long_brick"]],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  },
+  {
+    "id": "u_cube_on_pad_green_left",
+    "scene": "lego4",
+    "text": "紫色方块搁到白色垫子上，绿色积木插在底板的左半边。",
+    "expect": ["on(purple_cube,white_pad)", "connected(green_brick,blue_baseplate)"],
+    "parts": [["green_brick", "blue_baseplate", "left"]],
+    "beside": [],
+    "stack": [],
+    "stack_on": null,
+    "stack_order": "any"
+  }
+]

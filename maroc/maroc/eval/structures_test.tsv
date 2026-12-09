@@ -1,0 +1,12 @@
+lego_bridge	zh	在底板上搭一座桥：蓝色2x2积木放在底板最左边，绿色2x2放在最右边，前后都居中，当作两个桥墩；再把红色2x4左右横放、架在两个桥墩上面，左端压在蓝色上，右端压在绿色上，前后同样居中。
+lego_bridge	zh	把蓝色小方块放到绿底板的左边沿，绿色小方块放到右边沿，两块都摆在前后正中间，中间空出两格；然后拿红色长条横过来搭在它俩上头，左头压蓝的、右头压绿的，也放正中。
+lego_bridge	zh	我要一块红色2×4横着架在两个桥墩上，两头各压一个：左边的桥墩是蓝色2×2，紧贴底板左侧边缘，右边的桥墩是绿色2×2，紧贴右侧边缘，三块积木在前后方向上都要居中。
+lego_bridge	zh	先在底板最左端放一块蓝色方砖、最右端放一块绿色方砖，前后对准中线；再把红色长砖沿左右方向盖在顶上，横跨这两块方砖之间的空当，两端分别落在蓝砖和绿砖上，同样前后居中。
+lego_bridge	en	Build a small bridge on the green baseplate: put the blue 2x2 flush against the left edge and the green 2x2 flush against the right edge, both centered front to back, then lay the red 2x4 left to right on top so it spans the gap and rests on both, also centered front to back.
+lego_bridge	en	Could you set the long red brick across two small ones — the blue one at the far left of the plate and the green one at the far right, both halfway between front and back — with its left end on the blue and its right end on the green? Keep the red one centered front to back as well.
+lego_wall	zh	在底板上砌一堵两层高的墙，从左边沿一直砌到右边沿，前后居中，所有积木都左右横放：下层左边红色2x4、右边蓝色2x2，首尾相接；上层左边黄色2x2、右边绿色2x4，让绿色正好压在红蓝接缝上，错缝砌。
+lego_wall	zh	沿左右方向在底板前后正中间排一排：红长条在左、蓝小块在右，挨紧了刚好铺满；上面再叠一排，黄小块放左头，盖在红条左端，绿长条放右边，跨过红蓝之间那条缝。
+lego_wall	zh	第二层是黄色2×2在左、绿色2×4在右，绿色要横跨下面红、蓝两块的接缝；第一层直接放在底板上，红色2×4靠左、蓝色2×2靠右，两块紧挨着占满一整行。所有积木都横着摆，前后居中。
+lego_wall	zh	请用四块积木垒两层：底层由红色长砖和蓝色方砖组成，红在左、蓝在右，从底板左缘排到右缘；顶层黄色方砖叠在红砖左端上方，绿色长砖叠在右侧、跨住底层两块砖的接缝。所有砖块均沿左右方向摆放，并在前后方向居中。
+lego_wall	en	Build a two-course wall straight across the middle of the baseplate from the left edge to the right edge, every brick running left to right: bottom course is the red 2x4 on the left and the blue 2x2 on the right, butted together; top course is the yellow 2x2 on the left and the green 2x4 on the right, so the green one overlaps the seam between red and blue.
+lego_wall	en	first lay the long red one and the small blue one end to end across the plate so they fill it edge to edge, red on the left, blue on the right, centered front to back; then stack the little yellow one on the left end of the red and the long green one next to it on the right, covering where red and blue meet.

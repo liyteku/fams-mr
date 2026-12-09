@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Outputs of runs
+runs/
+outputs/
+MUJOCO_LOG.TXT
+
+# Secrets
+.env
+*.key
+
+# Assets fetched by scripts/fetch_assets.sh
+third_party/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

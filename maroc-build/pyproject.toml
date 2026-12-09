@@ -1,0 +1,38 @@
+[project]
+name = "maroc-build"
+version = "0.1.0"
+description = "Four-arm SO101 conveyor-to-LEGO collaborative assembly (edge-first refactor of MAROC)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mujoco>=3.3,<4",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+video = ["imageio>=2.34", "imageio-ffmpeg>=0.5"]
+claude = ["anthropic>=2.3"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+maroc-build = "maroc_build.cli:main"
+maroc-blueprint = "maroc_build.blueprint.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["maroc_build*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "E501"]

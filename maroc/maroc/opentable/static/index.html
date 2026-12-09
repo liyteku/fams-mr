@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAROC 开放桌面</title>
+<style>
+:root {
+  --bg: #0f1216; --panel: #171b21; --panel2: #1e232b; --line: #2b313b;
+  --text: #e6e9ee; --muted: #8d96a3; --accent: #4f9cf7; --ok: #3fb67a; --warn: #e7a33e; --bad: #e5534b;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: .3px; }
+header .sub { color: var(--muted); font-size: 12px; }
+.pill { padding: 2px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); }
+.pill.idle { color: var(--ok); border-color: #2c5a43; }
+.pill.planning { color: var(--warn); border-color: #6a5124; }
+.pill.running { color: var(--accent); border-color: #2a4d78; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 14px; padding: 14px 16px; }
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.card h2 { font-size: 13px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: none; }
+#viewwrap { position: relative; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--line); }
+#view { display: block; width: 100%; height: auto; cursor: grab; user-select: none; -webkit-user-drag: none; }
+#view:active { cursor: grabbing; }
+.toolbar { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.toolbar.right { left: auto; right: 10px; }
+.toolbar button, .chip, .btn {
+  background: rgba(23,27,33,.85); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.toolbar button.on, .chip.on { border-color: var(--accent); color: #fff; background: #1d3554; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.danger { color: var(--bad); }
+.btn:disabled { opacity: .45; cursor: default; }
+.hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+#map { width: 100%; height: auto; display: block; background: #20262e; border-radius: 8px; cursor: crosshair; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.field { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 13px; }
+.field.num { width: 58px; }
+.sw { width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+.sw.on { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+#chat { height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.msg { padding: 8px 10px; border-radius: 8px; background: var(--panel2); font-size: 13px; }
+.msg.user { background: #1d3554; align-self: flex-end; max-width: 90%; }
+.msg .steps { margin: 6px 0 0; padding-left: 18px; color: #c8cfd9; }
+.msg .ev { color: var(--muted); font-size: 12px; }
+.msg.ok { border-left: 3px solid var(--ok); }
+.msg.bad { border-left: 3px solid var(--bad); }
+#input { flex: 1; min-width: 0; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+.sel { color: var(--muted); font-size: 12px; }
+.err { color: var(--bad); font-size: 12px; min-height: 16px; margin-top: 4px; }
+.arms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.arm { background: var(--panel2); border-radius: 8px; padding: 6px 8px; font-size: 12px; }
+.arm b { font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MAROC 开放桌面</h1>
+  <span class="sub">四台 SO101 · 两条滑轨 · 自然语言指令</span>
+  <span id="status" class="pill idle">空闲</span>
+  <span class="sub" id="llm"></span>
+</header>
+<main>
+  <section>
+    <div id="viewwrap">
+      <img id="view" src="/stream" alt="仿真画面" draggable="false">
+      <div class="toolbar">
+        <button data-cam="free" class="on">自由视角</button>
+        <button data-cam="overview">总览</button>
+        <button data-cam="top">俯视</button>
+        <button data-cam="side">侧视</button>
+      </div>
+      <div class="toolbar right">
+        <button id="slower">慢</button>
+        <span class="pill" id="speed">1×</span>
+        <button id="faster">快</button>
+        <button id="stop" class="danger">停止</button>
+      </div>
+    </div>
+    <div class="hint">在画面上拖动旋转视角，滚轮缩放。</div>
+    <div class="arms" id="arms"></div>
+  </section>
+  <section class="side">
+    <div class="card">
+      <h2>桌面（俯视图：上方是后导轨 C、D，下方是前导轨 A、B）</h2>
+      <svg id="map" viewBox="0 0 600 300"></svg>
+      <div class="row" style="margin-top:8px" id="kinds"></div>
+      <div class="row" style="margin-top:8px" id="colours"></div>
+      <div class="row custom" id="custom" style="margin-top:8px; display:none">
+        <input id="cLabel" class="field" placeholder="它是什么，比如：红色马克杯" maxlength="40" style="flex:1 1 160px">
+        <select id="cShape" class="field"><option value="cylinder">圆柱</option><option value="box">盒子</option></select>
+        <span class="sel" id="cDimsLabel">直径 / 高 (cm)</span>
+        <input id="cD1" class="field num" type="number" min="0.5" max="20" step="0.5" value="4">
+        <input id="cD2" class="field num" type="number" min="0.5" max="20" step="0.5" value="7">
+        <input id="cD3" class="field num" type="number" min="0.5" max="20" step="0.5" value="3" style="display:none">
+        <span class="hint" style="flex-basis:100%">宽不超过 5 cm、高至少 1.2 cm 的能被拿起；更大的当作固定物，能在上面放东西或当障碍。</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="sel" id="selected">点空白处放下所选物品；点物品选中它。</span>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn danger" id="remove" disabled>移除选中</button>
+        <button class="btn" id="clear">清空桌面</button>
+      </div>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="card">
+      <h2>对话</h2>
+      <div id="chat"></div>
+      <div class="row" style="margin-top:8px">
+        <span class="sel">规划：</span>
+        <button class="chip on" data-planner="translate" title="LLM 只把指令翻成要求（每件东西最后在哪、怎么叠），代码搜索计划：快、稳">LLM 翻译 + 代码规划</button>
+        <button class="chip" data-planner="llm" title="LLM 直接写出多臂计划，代码检查、试跑、发回报错让它改：慢，考验编排能力">LLM 写计划</button>
+      </div>
+      <div class="row" style="margin-top:8px" id="examples"></div>
+      <div class="row" style="margin-top:8px">
+        <input id="input" placeholder="比如：把红色方块放到蓝色盘子上" autocomplete="off">
+        <button class="btn primary" id="send">发送</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const state = { data: null, kind: "cube", colour: "red", selected: null, planner: "translate", dragging: null };
+const EXAMPLES = [
+  "把红色方块放到蓝色盘子上",
+  "把所有方块叠成一座塔，放在白色垫子上",
+  "把所有方块都放到前排",
+  "把紫色长条交给对面的机械臂，放到后排中间",
+];
+const ZH_ROW = { front: "前", center: "中", back: "后" };
+const ZH_COL = { left: "左", middle: "中", right: "右" };
+
+function rgb(c, a = 1) { return `rgba(${Math.round(c[0]*255)},${Math.round(c[1]*255)},${Math.round(c[2]*255)},${a})`; }
+function showErr(t) { $("#err").textContent = t || ""; if (t) setTimeout(() => { if ($("#err").textContent === t) $("#err").textContent = ""; }, 4000); }
+
+async function post(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.ok === false) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+async function refresh() {
+  try {
+    const r = await fetch("/state");
+    state.data = await r.json();
+    render();
+  } catch (e) { /* server restarting */ }
+}
+
+// --- map geometry ----------------------------------------------------------
+function geom() {
+  const d = state.data, tx = d.cell.table[0], ty = d.cell.table[1];
+  const W = 600, H = 300, pad = 8;
+  const s = Math.min((W - 2 * pad) / (2 * tx), (H - 2 * pad) / (2 * ty));
+  const cx = W / 2, cy = H / 2;
+  return { s, toX: (x) => cx + x * s, toY: (y) => cy - y * s, fromX: (px) => (px - cx) / s, fromY: (py) => (cy - py) / s, tx, ty };
+}
+
+function render() {
+  const d = state.data; if (!d) return;
+  const busy = d.busy, cmd = d.command;
+  const st = $("#status");
+  const phase = busy ? (cmd && cmd.status === "planning" ? "planning" : "running") : "idle";
+  st.className = "pill " + phase;
+  st.textContent = { idle: "空闲", planning: "规划中…", running: "执行中…" }[phase];
+  $("#llm").textContent = d.llm ? `语言模型：${d.llm}` : "未连接语言模型";
+  $("#speed").textContent = `${d.speed}×`;
+  drawMap();
+  const arms = $("#arms"); arms.innerHTML = "";
+  for (const [a, info] of Object.entries(d.arms)) {
+    const holds = d.things.filter((t) => t.held_by && t.held_by.includes(a)).map((t) => t.name);
+    arms.insertAdjacentHTML("beforeend", `<div class="arm"><b>${a}</b> · ${info.rail === "front" ? "前" : "后"}导轨 x=${info.x.toFixed(2)}<br>${holds.length ? "拿着 " + holds.join(", ") : "空手"}</div>`);
+  }
+  $("#remove").disabled = !state.selected || busy;
+  $("#clear").disabled = busy;
+}
+
+function drawMap() {
+  const d = state.data, g = geom(), svg = $("#map");
+  let h = "";
+  h += `<rect x="${g.toX(-g.tx)}" y="${g.toY(g.ty)}" width="${2*g.tx*g.s}" height="${2*g.ty*g.s}" rx="6" fill="#8a6f55" opacity=".55"/>`;
+  for (const z of d.regions) {
+    const [cx, cy] = z.center, [hx, hy] = z.half;
+    const [row, col] = z.name === "center" ? ["center", "middle"] : z.name.split("_");
+    const fill = row === "center" ? "rgba(79,156,247,.16)" : "rgba(255,255,255,.05)";
+    h += `<rect x="${g.toX(cx-hx)}" y="${g.toY(cy+hy)}" width="${2*hx*g.s}" height="${2*hy*g.s}" fill="${fill}" stroke="rgba(255,255,255,.15)" stroke-dasharray="3 3"/>`;
+    h += `<text x="${g.toX(cx-hx)+4}" y="${g.toY(cy+hy)+11}" font-size="9" fill="rgba(255,255,255,.45)">${ZH_ROW[row]}${ZH_COL[col]}</text>`;
+  }
+  for (const r of d.cell.rails) {
+    h += `<rect x="${g.toX(r.x_min-0.08)}" y="${g.toY(r.y)-4}" width="${(r.x_max-r.x_min+0.16)*g.s}" height="8" rx="3" fill="#a9b0ba"/>`;
+  }
+  for (const [a, info] of Object.entries(d.arms)) {
+    const r = d.cell.rails.find((q) => q.name === info.rail);
+    const x = g.toX(info.x), y = g.toY(r.y);
+    h += `<rect x="${x-14}" y="${y-11}" width="28" height="22" rx="4" fill="#2b3038" stroke="#e7c43b"/>`;
+    h += `<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#e7c43b">${a}</text>`;
+  }
+  const order = { tray: 0, fixture: 1, object: 2 };
+  for (const t of [...d.things].sort((p, q) => order[p.role] - order[q.role])) {
+    const x = g.toX(t.x), y = g.toY(t.y), sel = state.selected === t.name;
+    const stroke = sel ? "#fff" : "rgba(0,0,0,.5)", sw = sel ? 2.5 : 1;
+    if (t.role === "tray") {
+      h += `<rect data-name="${t.name}" x="${x - t.half[0]*g.s}" y="${y - t.half[1]*g.s}" width="${2*t.half[0]*g.s}" height="${2*t.half[1]*g.s}" rx="4" fill="${rgb(t.rgb,.35)}" stroke="${sel ? "#fff" : rgb(t.rgb)}" stroke-dasharray="5 3" stroke-width="${sw}"/>`;
+    } else if (t.shape === "cylinder") {
+      h += `<circle data-name="${t.name}" cx="${x}" cy="${y}" r="${Math.max(3, t.half[0]*g.s)}" fill="${rgb(t.rgb, t.role === "fixture" ? .8 : 1)}" stroke="${stroke}" stroke-width="${sw}"/>`;
+    } else {
+      const w = Math.max(4, 2*t.half[0]*g.s), hh = Math.max(4, 2*t.half[1]*g.s), deg = -t.yaw * 180 / Math.PI;
+      h += `<rect data-name="${t.name}" x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="2" fill="${rgb(t.rgb)}" stroke="${stroke}" stroke-width="${sw}" transform="rotate(${deg} ${x} ${y})"/>`;
+    }
+    if (t.held_by && t.held_by.length) h += `<text x="${x}" y="${y-10}" text-anchor="middle" font-size="9" fill="#fff">${t.held_by[0]}</text>`;
+  }
+  const ghostSize = state.kind === "__custom" ? customSize() : (d.sizes && d.sizes[state.kind]);
+  if (state.ghost && !state.dragging && ghostSize) {
+    // Where a click would put the chosen thing.
+    const k = ghostSize, x = g.toX(state.ghost.x), y = g.toY(state.ghost.y);
+    const fill = state.colour === "white" ? "rgba(238,238,238,.45)" : state.colour;
+    if (k.shape === "cylinder") h += `<circle cx="${x}" cy="${y}" r="${k.half[0]*g.s}" fill="${fill}" opacity=".45" pointer-events="none"/>`;
+    else h += `<rect x="${x-k.half[0]*g.s}" y="${y-k.half[1]*g.s}" width="${2*k.half[0]*g.s}" height="${2*k.half[1]*g.s}" fill="${fill}" opacity=".45" pointer-events="none"/>`;
+  }
+  svg.innerHTML = h;
+}
+$("#map").addEventListener("mousemove", (ev) => {
+  if (state.dragging || !state.data) return;
+  const p = svgPoint(ev), g = geom();
+  state.ghost = { x: g.fromX(p.x), y: g.fromY(p.y) };
+  drawMap();
+});
+$("#map").addEventListener("mouseleave", () => { state.ghost = null; drawMap(); });
+
+// --- placing and choosing things ------------------------------------------
+function svgPoint(ev) {
+  const svg = $("#map"), pt = svg.createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+$("#map").addEventListener("mousedown", (ev) => {
+  const name = ev.target.getAttribute && ev.target.getAttribute("data-name");
+  if (name) {
+    state.selected = name;
+    state.dragging = { name, moved: false };
+    $("#selected").textContent = `选中：${name}（可拖到别处，或点"移除选中"）`;
+    render();
+    ev.preventDefault();
+  }
+});
+window.addEventListener("mousemove", (ev) => {
+  if (!state.dragging) return;
+  state.dragging.moved = true;
+  const p = svgPoint(ev), g = geom();
+  const t = state.data.things.find((q) => q.name === state.dragging.name);
+  if (t) { t.x = g.fromX(p.x); t.y = g.fromY(p.y); drawMap(); }
+});
+window.addEventListener("mouseup", async (ev) => {
+  const drag = state.dragging; state.dragging = null;
+  if (!drag || !drag.moved) return;
+  const p = svgPoint(ev), g = geom();
+  try { await post("/move", { name: drag.name, x: g.fromX(p.x), y: g.fromY(p.y) }); }
+  catch (e) { showErr(e.message); }
+  refresh();
+});
+$("#map").addEventListener("click", async (ev) => {
+  if (ev.target.getAttribute && ev.target.getAttribute("data-name")) return;
+  const p = svgPoint(ev), g = geom();
+  try {
+    const at = { colour: state.colour, x: +g.fromX(p.x).toFixed(3), y: +g.fromY(p.y).toFixed(3) };
+    const j = state.kind === "__custom"
+      ? await post("/add_custom", { ...at, label: $("#cLabel").value, shape: $("#cShape").value, dims_cm: customDims() })
+      : await post("/add", { ...at, kind: state.kind });
+    state.selected = j.name;
+    $("#selected").textContent = `放下了：${j.name}`;
+  } catch (e) { showErr(e.message); }
+  refresh();
+});
+$("#remove").onclick = async () => {
+  if (!state.selected) return;
+  try { await post("/remove", { name: state.selected }); state.selected = null; $("#selected").textContent = "已移除。"; }
+  catch (e) { showErr(e.message); }
+  refresh();
+};
+$("#clear").onclick = async () => { try { await post("/clear"); state.selected = null; } catch (e) { showErr(e.message); } refresh(); };
+
+function customDims() {
+  const box = $("#cShape").value === "box";
+  return box ? [+$("#cD1").value, +$("#cD2").value, +$("#cD3").value] : [+$("#cD1").value, +$("#cD2").value];
+}
+function customSize() {
+  const dims = customDims().map((v) => v / 200);   // half sizes, m
+  return $("#cShape").value === "box" ? { shape: "box", half: dims } : { shape: "cylinder", half: [dims[0], dims[0], dims[1]] };
+}
+$("#cShape").addEventListener("change", () => {
+  const box = $("#cShape").value === "box";
+  $("#cD3").style.display = box ? "" : "none";
+  $("#cDimsLabel").textContent = box ? "长 / 宽 / 高 (cm)" : "直径 / 高 (cm)";
+});
+function palette() {
+  const d = state.data, kinds = $("#kinds"), cols = $("#colours");
+  kinds.innerHTML = Object.entries(d.kinds).map(([k, v]) => `<button class="chip ${k === state.kind ? "on" : ""}" data-kind="${k}" title="${v.label}">${v.zh}</button>`).join("")
+    + `<button class="chip ${state.kind === "__custom" ? "on" : ""}" data-kind="__custom" title="任何东西：写一句它是什么，给出形状和尺寸">自定义…</button>`;
+  $("#custom").style.display = state.kind === "__custom" ? "flex" : "none";
+  cols.innerHTML = d.colours.map((c) => `<span class="sw ${c === state.colour ? "on" : ""}" data-colour="${c}" title="${d.colours_zh[c]}" style="background:${c === "white" ? "#eee" : c}"></span>`).join("");
+  kinds.querySelectorAll("[data-kind]").forEach((b) => b.onclick = () => { state.kind = b.dataset.kind; palette(); });
+  cols.querySelectorAll("[data-colour]").forEach((b) => b.onclick = () => { state.colour = b.dataset.colour; palette(); });
+}
+
+// --- the view ---------------------------------------------------------------
+document.querySelectorAll("[data-cam]").forEach((b) => b.onclick = async () => {
+  document.querySelectorAll("[data-cam]").forEach((q) => q.classList.toggle("on", q === b));
+  await post("/camera", { name: b.dataset.cam });
+});
+let orbit = null;
+$("#view").addEventListener("mousedown", (ev) => { orbit = { x: ev.clientX, y: ev.clientY }; ev.preventDefault(); });
+window.addEventListener("mouseup", () => { orbit = null; });
+window.addEventListener("mousemove", async (ev) => {
+  if (!orbit) return;
+  const dx = ev.clientX - orbit.x, dy = ev.clientY - orbit.y;
+  if (Math.abs(dx) + Math.abs(dy) < 4) return;
+  orbit = { x: ev.clientX, y: ev.clientY };
+  document.querySelectorAll("[data-cam]").forEach((q) => q.classList.toggle("on", q.dataset.cam === "free"));
+  post("/camera", { orbit: [dx, dy] }).catch(() => {});
+});
+$("#view").addEventListener("wheel", (ev) => { ev.preventDefault(); post("/camera", { zoom: Math.sign(ev.deltaY) }).catch(() => {}); }, { passive: false });
+$("#slower").onclick = () => post("/speed", { speed: (state.data?.speed || 1) / 2 }).then(refresh);
+$("#faster").onclick = () => post("/speed", { speed: (state.data?.speed || 1) * 2 }).then(refresh);
+$("#stop").onclick = () => post("/stop").catch(() => {});
+
+// --- talking ------------------------------------------------------------------
+document.querySelectorAll("[data-planner]").forEach((b) => b.onclick = () => {
+  state.planner = b.dataset.planner;
+  document.querySelectorAll("[data-planner]").forEach((q) => q.classList.toggle("on", q === b));
+});
+$("#examples").innerHTML = EXAMPLES.map((e) => `<button class="chip ex">${e}</button>`).join("");
+document.querySelectorAll(".ex").forEach((b) => b.onclick = () => { $("#input").value = b.textContent; $("#input").focus(); });
+
+let current = null;
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+function say(html, cls = "") { const m = document.createElement("div"); m.className = "msg " + cls; m.innerHTML = html; $("#chat").appendChild(m); $("#chat").scrollTop = 1e9; return m; }
+async function send() {
+  const text = $("#input").value.trim(); if (!text) return;
+  say(esc(text), "user");
+  $("#input").value = "";
+  current = say(`<span class="ev">正在规划（${state.planner === "llm" ? "LLM 写计划" : "LLM 翻译 + 代码规划"}）…</span>`);
+  try { await post("/instruct", { text, planner: state.planner }); }
+  catch (e) { current.innerHTML = `没能开始：${esc(e.message)}`; current.classList.add("bad"); current = null; }
+  refresh();
+}
+$("#send").onclick = send;
+$("#input").addEventListener("keydown", (ev) => { if (ev.key === "Enter") send(); });
+
+const SKILL_ZH = { pick: "拿起", place: "放下", home: "回待命姿态", wait: "等待" };
+function eventText(e) {
+  const a = e.arm || e.giver || "";
+  switch (e.type) {
+    case "travel": return `${a} 沿导轨移到 x=${(+e.x).toFixed(2)}`;
+    case "skill_start": return `${a} 开始 ${e.node}（${SKILL_ZH[e.skill] || e.skill || "交接"}）`;
+    case "skill_end": return e.result === "SUCCESS" ? `${a} 完成 ${e.node}` : `${a} 的 ${e.node} 出错：${e.result} ${e.detail || ""}`;
+    case "make_way": return `${e.arm} 给 ${e.requester} 让路${e.rail ? "（沿导轨）" : ""}`;
+    case "retry": return `${a} 重试 ${e.node}`;
+    case "replan": return `重新规划`;
+    case "handover": return `交接 ${e.node}：${e.phase}`;
+    default: return null;
+  }
+}
+function onEvent(msg) {
+  if (msg.type === "scene") { refresh(); return; }
+  if (msg.type === "command") {
+    if (!current) current = say("");
+    const said = (msg.understood && msg.understood.length)
+      ? `<div>我理解为：<ul class="steps">${msg.understood.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : "";
+    if (msg.status === "running") {
+      current.innerHTML = `${said}计划（${msg.planning_s} s 规划）：<ol class="steps">${msg.plan.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><div class="ev" id="evlog"></div>`;
+    } else if (msg.status === "done") {
+      current.classList.add("ok");
+      current.insertAdjacentHTML("beforeend", `<div>完成，用时 ${msg.sim_time.toFixed(1)} s。</div>`);
+      current = null;
+    } else if (msg.status === "failed") {
+      current.classList.add("bad");
+      if (said && !current.innerHTML.includes("我理解为")) current.insertAdjacentHTML("beforeend", said);
+      current.insertAdjacentHTML("beforeend", `<div>没有完成：${esc(msg.detail || "")}</div>`);
+      current = null;
+    }
+    refresh();
+    return;
+  }
+  if (msg.type === "event" && current) {
+    const t = eventText(msg.event);
+    if (t) { const log = current.querySelector("#evlog") || current; log.insertAdjacentHTML("beforeend", `<div>${msg.event.t.toFixed(1)} s · ${esc(t)}</div>`); $("#chat").scrollTop = 1e9; }
+  }
+}
+function connect() {
+  const es = new EventSource("/events");
+  es.onmessage = (ev) => { try { onEvent(JSON.parse(ev.data)); } catch (e) {} };
+  es.onerror = () => { es.close(); setTimeout(connect, 2000); };
+}
+
+(async function start() {
+  await refresh();
+  palette();
+  connect();
+  setInterval(() => { if (state.data && state.data.busy) refresh(); }, 700);
+})();
+</script>
+</body>
+</html>

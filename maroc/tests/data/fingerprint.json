@@ -1,0 +1,687 @@
+{
+ "blocked oracle random 0": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.22,
+  "status": "success"
+ },
+ "blocked oracle rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.24,
+  "status": "success"
+ },
+ "blocked oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 4,
+  "retries": 0,
+  "sim_time": 18.4,
+  "status": "success"
+ },
+ "blocked template rule 0": {
+  "decisions": 4,
+  "failures": [
+   "A:FAIL_COLLISION_PRED",
+   "A:FAIL_COLLISION_PRED",
+   "A:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 96,
+  "retries": 2,
+  "sim_time": 23.46,
+  "status": "escalated"
+ },
+ "carry2 oracle random 0": {
+  "decisions": 1,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 16.16,
+  "status": "success"
+ },
+ "carry2 oracle rule 0": {
+  "decisions": 1,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 19.8,
+  "status": "success"
+ },
+ "carry2 oracle rule 1": {
+  "decisions": 1,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.66,
+  "status": "success"
+ },
+ "carry2 template rule 0": {
+  "decisions": 1,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 19.8,
+  "status": "success"
+ },
+ "conveyor4 oracle random 0": {
+  "decisions": 2,
+  "failures": [
+   "B:FAIL_COLLISION_PRED",
+   "A:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 100,
+  "retries": 2,
+  "sim_time": 64.68,
+  "status": "success"
+ },
+ "conveyor4 oracle rule 0": {
+  "decisions": 2,
+  "failures": [
+   "B:FAIL_COLLISION_PRED",
+   "A:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 100,
+  "retries": 2,
+  "sim_time": 64.68,
+  "status": "success"
+ },
+ "conveyor4 oracle rule 1": {
+  "decisions": 1,
+  "failures": [
+   "B:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 48,
+  "retries": 1,
+  "sim_time": 59.54,
+  "status": "success"
+ },
+ "conveyor4 template rule 0": {
+  "decisions": 2,
+  "failures": [
+   "B:FAIL_COLLISION_PRED",
+   "A:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 100,
+  "retries": 2,
+  "sim_time": 64.68,
+  "status": "success"
+ },
+ "distractor oracle random 0": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.22,
+  "status": "success"
+ },
+ "distractor oracle rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.24,
+  "status": "success"
+ },
+ "distractor oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 4,
+  "retries": 0,
+  "sim_time": 18.4,
+  "status": "success"
+ },
+ "distractor template rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.48,
+  "status": "success"
+ },
+ "glare oracle random 0": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.22,
+  "status": "success"
+ },
+ "glare oracle rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.22,
+  "status": "success"
+ },
+ "glare oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 4,
+  "retries": 0,
+  "sim_time": 18.36,
+  "status": "success"
+ },
+ "glare template rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.22,
+  "status": "success"
+ },
+ "handover oracle random 0": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.22,
+  "status": "success"
+ },
+ "handover oracle rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.24,
+  "status": "success"
+ },
+ "handover oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 4,
+  "retries": 0,
+  "sim_time": 18.4,
+  "status": "success"
+ },
+ "handover template rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.24,
+  "status": "success"
+ },
+ "lego_bridge oracle random 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 22.26,
+  "status": "success"
+ },
+ "lego_bridge oracle rule 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 24.84,
+  "status": "success"
+ },
+ "lego_bridge oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 22.24,
+  "status": "success"
+ },
+ "lego_bridge template rule 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 32.22,
+  "status": "success"
+ },
+ "lego_wall oracle random 0": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 28.62,
+  "status": "success"
+ },
+ "lego_wall oracle rule 0": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 33.44,
+  "status": "success"
+ },
+ "lego_wall oracle rule 1": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 30.12,
+  "status": "success"
+ },
+ "lego_wall template rule 0": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 46.86,
+  "status": "success"
+ },
+ "relay oracle random 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 15.9,
+  "status": "success"
+ },
+ "relay oracle rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.48,
+  "status": "success"
+ },
+ "relay oracle rule 1": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 20.04,
+  "status": "success"
+ },
+ "relay template rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.48,
+  "status": "success"
+ },
+ "relay3 oracle random 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 26.4,
+  "status": "success"
+ },
+ "relay3 oracle rule 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 27.06,
+  "status": "success"
+ },
+ "relay3 oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 22.96,
+  "status": "success"
+ },
+ "relay3 template rule 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 27.06,
+  "status": "success"
+ },
+ "relay3w oracle random 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 26.92,
+  "status": "success"
+ },
+ "relay3w oracle rule 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 27.7,
+  "status": "success"
+ },
+ "relay3w oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 23.5,
+  "status": "success"
+ },
+ "relay3w template rule 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 27.7,
+  "status": "success"
+ },
+ "shapes3 oracle random 0": {
+  "decisions": 11,
+  "failures": [
+   "C:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 57,
+  "retries": 1,
+  "sim_time": 55.72,
+  "status": "success"
+ },
+ "shapes3 oracle rule 0": {
+  "decisions": 9,
+  "failures": [
+   "B:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 81,
+  "retries": 1,
+  "sim_time": 64.62,
+  "status": "success"
+ },
+ "shapes3 oracle rule 1": {
+  "decisions": 6,
+  "failures": [
+   "B:FAIL_DROPPED"
+  ],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 25.54,
+  "status": "escalated"
+ },
+ "shapes3 template rule 0": {
+  "decisions": 9,
+  "failures": [
+   "B:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 32,
+  "retries": 1,
+  "sim_time": 83.78,
+  "status": "success"
+ },
+ "slip oracle random 0": {
+  "decisions": 10,
+  "failures": [
+   "A:FAIL_DROPPED"
+  ],
+  "replans": 1,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.28,
+  "status": "success"
+ },
+ "slip oracle rule 0": {
+  "decisions": 8,
+  "failures": [
+   "A:FAIL_DROPPED"
+  ],
+  "replans": 1,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 16.28,
+  "status": "success"
+ },
+ "slip oracle rule 1": {
+  "decisions": 8,
+  "failures": [
+   "A:FAIL_DROPPED"
+  ],
+  "replans": 1,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.58,
+  "status": "success"
+ },
+ "slip template rule 0": {
+  "decisions": 2,
+  "failures": [
+   "A:FAIL_DROPPED"
+  ],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 4.02,
+  "status": "escalated"
+ },
+ "stack3 oracle random 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 21.46,
+  "status": "success"
+ },
+ "stack3 oracle rule 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.08,
+  "status": "success"
+ },
+ "stack3 oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 18.32,
+  "status": "success"
+ },
+ "stack3 template rule 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 25.32,
+  "status": "success"
+ },
+ "swap3 oracle random 0": {
+  "decisions": 5,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 14,
+  "retries": 0,
+  "sim_time": 42.08,
+  "status": "success"
+ },
+ "swap3 oracle rule 0": {
+  "decisions": 7,
+  "failures": [
+   "B:FAIL_COLLISION_PRED",
+   "B:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 64,
+  "retries": 2,
+  "sim_time": 35.2,
+  "status": "success"
+ },
+ "swap3 oracle rule 1": {
+  "decisions": 7,
+  "failures": [
+   "B:FAIL_COLLISION_PRED",
+   "B:FAIL_COLLISION_PRED"
+  ],
+  "replans": 0,
+  "reserve_denials": 68,
+  "retries": 2,
+  "sim_time": 36.02,
+  "status": "success"
+ },
+ "swap3 template rule 0": {
+  "decisions": 5,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 50.7,
+  "status": "success"
+ },
+ "tape oracle random 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 28.94,
+  "status": "success"
+ },
+ "tape oracle rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.24,
+  "status": "success"
+ },
+ "tape oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 4,
+  "retries": 0,
+  "sim_time": 18.4,
+  "status": "success"
+ },
+ "tape template rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.24,
+  "status": "success"
+ },
+ "tape-glare oracle random 0": {
+  "decisions": 4,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 20.22,
+  "status": "success"
+ },
+ "tape-glare oracle rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.22,
+  "status": "success"
+ },
+ "tape-glare oracle rule 1": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 4,
+  "retries": 0,
+  "sim_time": 18.36,
+  "status": "success"
+ },
+ "tape-glare template rule 0": {
+  "decisions": 2,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 17.22,
+  "status": "success"
+ },
+ "twist2 oracle random 0": {
+  "decisions": 3,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 31.2,
+  "status": "success"
+ },
+ "twist2 oracle rule 0": {
+  "decisions": 1,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 28.9,
+  "status": "success"
+ },
+ "twist2 oracle rule 1": {
+  "decisions": 1,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 30.38,
+  "status": "success"
+ },
+ "twist2 template rule 0": {
+  "decisions": 1,
+  "failures": [],
+  "replans": 0,
+  "reserve_denials": 0,
+  "retries": 0,
+  "sim_time": 31.4,
+  "status": "success"
+ }
+}

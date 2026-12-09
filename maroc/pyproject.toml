@@ -1,0 +1,39 @@
+[project]
+name = "maroc"
+version = "0.0.1"
+description = "LLM-orchestrated multi-arm SO101 collaboration (MuJoCo first)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mujoco>=3.3,<4",   # 4.0 changes physics results and packaging
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+video = ["imageio>=2.34", "imageio-ffmpeg>=0.5"]
+claude = ["anthropic>=2.3"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+maroc-run = "maroc.eval.run:main"
+maroc-replay = "maroc.eval.replay:main"
+maroc-doctor = "maroc.eval.doctor:main"
+maroc-label = "maroc.eval.counterfactual:main"
+maroc-score = "maroc.eval.score:main"
+maroc-kevdata = "maroc.eval.kevdata:main"
+maroc-compare = "maroc.eval.compare:main"
+maroc-reviewcheck = "maroc.eval.reviewcheck:main"
+maroc-cache = "maroc.eval.cachetool:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["maroc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"maroc.opentable" = ["static/*"]

@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAROC</title>
+<meta name="description" content="MAROC: a language model plans, deterministic code checks, and two to four SO101 robot arms work together in MuJoCo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a lab reel. A sticky index bar, then one band per milestone: a short
+   lead, a grid of recorded episodes (each with its log line), and the numbers
+   that go with them. Figures sit on white plates in both themes. */
+:root {
+  --paper: #f1f3f5;
+  --sheet: #ffffff;
+  --ink: #141a22;
+  --ink-2: #4c5766;
+  --rule: #d5dbe2;
+  --amber: #e2a000;
+  --amber-ink: #885800;
+  --steel: #2b5a88;
+  --bar: #2b5a88;
+  --bar-2: #b9c6d4;
+  --plate: #ffffff;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --measure: 66ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1318; --sheet: #161d25; --ink: #e5e9ee; --ink-2: #9aa5b2;
+    --rule: #28323d; --amber: #f2b400; --amber-ink: #f2b400; --steel: #8fb9e4;
+    --bar: #7fb0e0; --bar-2: #3a4757; --plate: #f4f6f8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e1318; --sheet: #161d25; --ink: #e5e9ee; --ink-2: #9aa5b2;
+  --rule: #28323d; --amber: #f2b400; --amber-ink: #f2b400; --steel: #8fb9e4;
+  --bar: #7fb0e0; --bar-2: #3a4757; --plate: #f4f6f8; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 56px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--paper);
+}
+a { color: var(--steel); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: 0.92em; }
+
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* index bar */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.bar .wrap { display: flex; align-items: center; gap: 20px; min-height: 48px; }
+.bar .mark { font: 800 1rem/1 var(--display); font-stretch: 125%; letter-spacing: 0.04em; text-decoration: none; color: var(--ink); flex: none; }
+.bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a {
+  flex: none; padding: 6px 10px; border-radius: 4px; color: var(--ink-2);
+  font: 500 0.82rem/1 var(--body); text-decoration: none; white-space: nowrap;
+}
+.bar nav a:hover { color: var(--ink); background: var(--sheet); }
+
+/* hero */
+.hero { padding-block: 56px 40px; }
+.hero .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+.eyebrow {
+  font: 500 0.74rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--amber-ink); display: flex; gap: 10px; align-items: center;
+}
+.eyebrow::before { content: ""; width: 18px; height: 3px; background: var(--amber); }
+h1 {
+  font: 800 clamp(3.2rem, 9vw, 6.2rem)/0.92 var(--display); font-stretch: 125%;
+  letter-spacing: -0.01em; margin: 14px 0 18px;
+}
+.thesis { font: 600 clamp(1.25rem, 2.4vw, 1.6rem)/1.3 var(--display); font-stretch: 100%; margin: 0 0 16px; text-wrap: balance; max-width: 26ch; }
+.lead { color: var(--ink-2); max-width: 56ch; margin: 0; }
+.hero figure { margin: 0; }
+.hero img { display: block; width: 100%; height: auto; border-radius: 6px; background: #1d2530; }
+.hero figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--ink-2); }
+
+.stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+  border-block: 1px solid var(--rule); margin-top: 40px;
+}
+.stat { padding: 18px 20px 18px 0; display: grid; gap: 4px; align-content: start; }
+.stat + .stat { padding-left: 20px; border-left: 1px solid var(--rule); }
+.stat b { font: 700 1.9rem/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.86rem; color: var(--ink-2); line-height: 1.4; }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--rule); }
+.head { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px 48px; margin-bottom: 28px; align-items: end; }
+h2 {
+  font: 700 clamp(1.7rem, 3.6vw, 2.5rem)/1.05 var(--display); font-stretch: 108%;
+  margin: 10px 0 0; text-wrap: balance;
+}
+.head p { margin: 0; color: var(--ink-2); max-width: var(--measure); }
+h3 { font: 700 1.1rem/1.2 var(--display); font-stretch: 105%; margin: 0 0 10px; }
+
+/* episode cards */
+.grid { display: grid; gap: 28px 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.clip { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.clip img {
+  display: block; width: 100%; height: auto; aspect-ratio: 480 / 269; max-width: 100%;
+  border-radius: 5px; background: #1d2530;
+}
+.clip.wide img { aspect-ratio: 720 / 270; }
+.log {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+  font: 400 0.78rem/1.3 var(--mono); color: var(--ink-2);
+}
+.log code { font: 500 0.9rem/1.2 var(--mono); color: var(--ink); background: none; }
+.log .ok { color: var(--amber-ink); }
+.clip p { margin: 0; font-size: 0.93rem; line-height: 1.55; }
+
+.note {
+  margin-top: 28px; padding: 16px 20px; background: var(--sheet);
+  border: 1px solid var(--rule); border-radius: 6px; display: grid; gap: 6px; max-width: 100%;
+}
+.note p { margin: 0; font-size: 0.93rem; }
+.note b { font-weight: 600; }
+
+/* figures and charts */
+.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px; align-items: start; }
+.plate { margin: 0; background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; }
+.plate img { display: block; width: 100%; height: auto; }
+.plate figcaption { color: #4c5766; font-size: 0.84rem; margin-top: 8px; }
+.layers { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.layers li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.layers .tag { font: 500 0.8rem/1.6 var(--mono); color: var(--amber-ink); }
+.layers b { display: block; font-weight: 600; }
+.layers span { color: var(--ink-2); font-size: 0.93rem; }
+.rule-quote { margin: 20px 0 0; font: 600 1.08rem/1.45 var(--display); font-stretch: 100%; text-wrap: balance; }
+
+.chart { display: grid; gap: 7px; }
+.chart .row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.2rem; gap: 12px; align-items: center; font-size: 0.86rem; }
+.chart .row > span:first-child { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chart .track { height: 14px; background: var(--bar-2); border-radius: 2px; position: relative; overflow: hidden; }
+.chart .fill { position: absolute; inset: 0 auto 0 0; background: var(--bar); border-radius: 2px; }
+.chart .row.hi .fill { background: var(--amber); }
+.chart .val { font: 500 0.84rem/1 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.chart .axis { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.2rem; gap: 12px; font: 400 0.72rem/1 var(--mono); color: var(--ink-2); }
+.chart .axis div { display: flex; justify-content: space-between; }
+.chart-title { font: 600 0.95rem/1.3 var(--body); margin: 0 0 12px; }
+.chart-note { font-size: 0.82rem; color: var(--ink-2); margin: 10px 0 0; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 520px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 0.78rem/1.3 var(--body); color: var(--ink-2); letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td strong { font-weight: 600; color: var(--ink); }
+.cap { font-size: 0.82rem; color: var(--ink-2); margin: 8px 0 0; }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); margin-top: 28px; }
+.facts div { padding: 16px 20px 4px 0; display: grid; gap: 4px; align-content: start; }
+.facts div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.facts b { font: 700 1.35rem/1.1 var(--display); font-stretch: 110%; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 0.86rem; color: var(--ink-2); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 32px 48px; color: var(--ink-2); font-size: 0.86rem; }
+footer p { margin: 0 0 8px; max-width: var(--measure); }
+
+@media (max-width: 900px) {
+  .hero .top, .head, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 32px 24px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 600px) {
+  .grid, .grid.two { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .chart .row, .chart .axis { grid-template-columns: 6.5rem minmax(0, 1fr) 2.8rem; gap: 8px; }
+  section { padding-block: 40px; }
+}
+@media (max-width: 420px) {
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stat + .stat { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">MAROC</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#two-arms">Two arms</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#three-arms">Three arms</a>
+      <a href="#concurrent">Concurrency</a>
+      <a href="#hard">Hard tasks</a>
+      <a href="#open-table">Open table</a>
+      <a href="#bricks">Bricks</a>
+      <a href="#build">MAROC-Build</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap top">
+      <div>
+        <div class="eyebrow">SO101 arms · MuJoCo · local 4B LLM</div>
+        <h1>MAROC</h1>
+        <p class="thesis">One sentence in, two to four robot arms working together.</p>
+        <p class="lead">A language model reads the instruction and writes the plan. Deterministic code checks that the plan is safe and possible before any arm moves. Small per-arm models only choose among options the code has already checked, and the arms coordinate through a shared bus instead of talking to each other.</p>
+      </div>
+      <figure>
+        <img src="media/opentable.gif" width="480" height="269" alt="Four yellow SO101 arms on two rails work on one table at the same time, each moving a different object.">
+        <figcaption>Open table: four arms on two rails carry out four requests from one instruction at the same time. 3.5× speed.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>249/250</b><span>strict successes, two-arm tasks with the 4B planner, fresh seeds</span></div>
+        <div class="stat"><b>24 → 120</b><span>three-arm successes out of 150 as checks, repair and the code scheduler are added</span></div>
+        <div class="stat"><b>2–39 %</b><span>less time when the arms work concurrently, 12 tasks</span></div>
+        <div class="stat"><b>11/11</b><span>zero-shot instructions on the open table (the LLM translates, code plans)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Architecture</div>
+          <h2>The model decides what, code decides how</h2>
+        </div>
+        <p>Every plan passes five gates before it touches the arms: structure, a symbolic run (who holds what, reach, zone use), per-arm order, the goal, and a full MuJoCo dry run. Errors go back to the model, which gets up to three repairs. Success is judged by the task's own goal, never by what the model claims.</p>
+      </div>
+      <div class="split">
+        <figure class="plate">
+          <img src="media/architecture.png" width="1745" height="1210" alt="Architecture diagram: an LLM orchestrator writes the plan, a plan checker gates it, per-arm deciders choose among candidates, and skills run through a coordination bus.">
+          <figcaption>The three layers and the coordination bus.</figcaption>
+        </figure>
+        <div>
+          <ul class="layers">
+            <li><span class="tag">L3</span><div><b>Orchestrator</b><span>A local <code>qwen3.5:4b</code> (thinking off) turns the instruction into a flat JSON plan, with a reviewer and a code scheduler behind it.</span></div></li>
+            <li><span class="tag">L2</span><div><b>Per-arm deciders</b><span>Kev models or rules pick among code-generated candidates at skill boundaries: look again, which end to hold, where to step aside.</span></div></li>
+            <li><span class="tag">L1</span><div><b>Skills</b><span>Deterministic motion: pick, place, hand over, turn, stack, snap, twist.</span></div></li>
+            <li><span class="tag">Bus</span><div><b>Coordination</b><span>Zone leases, a handover handshake, a whole-arm collision precheck and space-time reservations.</span></div></li>
+          </ul>
+          <p class="rule-quote">Let the language model decide what should happen, and let deterministic code decide whether it is safe and possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="two-arms">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">2 arms</div>
+          <h2>Handing over, relaying, recovering</h2>
+        </div>
+        <p>The SO101 reaches about 27 cm on the table, so moving a bar from one side to the other takes two arms. These clips use hand-written best plans with concurrent execution on seeds 700–719, which were never used during development; each is the task's median-time success.</p>
+      </div>
+      <div class="grid">
+        <figure class="clip">
+          <img src="media/handover.gif" width="480" height="269" loading="lazy" alt="Arm A lifts the red bar and hands it to arm B in mid-air above the green zone; B places it on the blue plate.">
+          <figcaption>
+            <div class="log"><code>handover</code><span>seed 714</span><span>12.9 s</span><span class="ok">success</span></div>
+            <p>The instruction asks for a mid-air handover. While A picks up the bar, B moves next to the zone. B closes in when A arrives and pulls away as A lets go.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/relay.gif" width="480" height="269" loading="lazy" alt="Arm A puts the bar down in the shared zone and leaves; arm B picks it up and places it on the plate.">
+          <figcaption>
+            <div class="log"><code>relay</code><span>seed 716</span><span>11.8 s</span><span class="ok">success</span></div>
+            <p>The bar has to go through the table in zone H. A puts it down and leaves at once while B is already on its way. B grasps with its gripper turned over, which makes the place and the way home easier.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/blocked.gif" width="480" height="269" loading="lazy" alt="A box occupies the shared zone, so the two arms hand the bar over in mid-air.">
+          <figcaption>
+            <div class="log"><code>blocked</code><span>seed 714</span><span>12.9 s</span><span class="ok">success</span></div>
+            <p>A box sits in zone H, so the route through the table is closed and the arms hand the bar over in mid-air.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/slip.gif" width="480" height="269" loading="lazy" alt="Arm A's gripper opens over the shared zone and the bar drops; arm B picks it up and finishes the task.">
+          <figcaption>
+            <div class="log"><code>slip</code><span>seed 703</span><span>13.4 s</span><span class="ok">success</span></div>
+            <p>Fault injection: A's gripper is forced open over zone H and the bar drops. The orchestrator replans from the current state, and B picks the bar up and finishes.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/distractor.gif" width="480" height="269" loading="lazy" alt="An extra blue cube sits near arm A; the arms move only the red bar.">
+          <figcaption>
+            <div class="log"><code>distractor</code><span>seed 702</span><span>12.9 s</span><span class="ok">success</span></div>
+            <p>An extra blue cube sits on A's side. The instruction only names the red bar, and the plan leaves the cube alone.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/m0-handover.gif" width="480" height="269" loading="lazy" alt="The first milestone: two arms hand the bar over step by step using scripted skills.">
+          <figcaption>
+            <div class="log"><code>handover</code><span>M0 · seed 0</span><span>13.9 s</span><span class="ok">success</span></div>
+            <p>Where it started: the first milestone's rule baseline, scripted skills and the coordination bus, 50/50 on handover and relay.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="note">
+        <p><b>With the 4B model writing the plans</b> (five two-arm tasks, fresh seeds 150–199): 237/250 strict successes with the first planner, <b>249/250</b> after adding fresh drafts and a reviewer that checks the plan against the instruction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">2 arms · per-arm deciders</div>
+          <h2>Small decisions that change the outcome</h2>
+        </div>
+        <p>Each arm has its own decider. Under glare the position estimate is off by up to 20 mm, so the arm may look again for about 1.5 s to halve the error. In <code>tape</code> the instruction says which end of the bar to hold, which a number rule cannot read. A cascade lets Kev decide when it is confident and falls back to a rule otherwise.</p>
+      </div>
+      <div class="grid">
+        <figure class="clip">
+          <img src="media/glare.gif" width="480" height="269" loading="lazy" alt="Under strong glare, arm A moves closer to look at the bar twice before grasping it.">
+          <figcaption>
+            <div class="log"><code>glare</code><span>seed 3000</span><span>20.4 s</span><span class="ok">success</span></div>
+            <p>Under strong glare A's estimate is off by about ±20 mm. It looks again twice (±20 → ±10 → ±5 mm), then grasps. LLM plan, cascade decider.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/tape.gif" width="480" height="269" loading="lazy" alt="Arm A turns the bar end for end so that it can grasp the taped end.">
+          <figcaption>
+            <div class="log"><code>tape</code><span>seed 3018</span><span>30.4 s</span><span class="ok">success</span></div>
+            <p>The instruction says to hold the taped end, which cannot be grasped from here. A turns the bar end for end first, then holds it. LLM plan, cascade decider.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/tape-glare.gif" width="480" height="269" loading="lazy" alt="Arm A looks again under glare, then grasps the end of the bar named in the instruction.">
+          <figcaption>
+            <div class="log"><code>tape-glare</code><span>seed 47</span><span>22.2 s</span><span class="ok">success</span></div>
+            <p>Both in one decision: look until the estimate is good enough (a number), then hold the end the instruction names (words). Here it is the bare end.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <div><b>100/100 · 77/77</b><span><code>glare</code> and <code>tape</code> with the cascade, fresh seeds 2100–2199</span></div>
+        <div><b>25/25 vs 13/25</b><span>right end chosen in <code>tape</code>: off-the-shelf Kev-0.8B against the rule</span></div>
+        <div><b>47/50</b><span><code>tape-glare</code> with the cascade (rule 26, Kev alone 43)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="three-arms">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">3 arms</div>
+          <h2>Towers, relays and swaps</h2>
+        </div>
+        <p>With three arms, plans get crowded: the bases are 22 cm from the centre and every step has to be ordered. The 4B model writes the requirements, code compares them with the plan, and when a draft fails only because of its order, code searches the orders of the same steps for one that passes.</p>
+      </div>
+      <div class="grid">
+        <figure class="clip">
+          <img src="media/stack3.gif" width="480" height="269" loading="lazy" alt="Three arms build a big-middle-small tower on the grey pad, each arriving as the previous one leaves.">
+          <figcaption>
+            <div class="log"><code>stack3</code><span>seed 703</span><span>12.6 s</span><span class="ok">success</span></div>
+            <p>Big, middle and small blocks go onto the grey pad in that order. All three arms grasp at once; each one arrives just as the previous arm clears the pad.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/relay3.gif" width="480" height="269" loading="lazy" alt="Three arms in a row pass the bar from A to B to C with two mid-air handovers.">
+          <figcaption>
+            <div class="log"><code>relay3</code><span>seed 713</span><span>17.7 s</span><span class="ok">success</span></div>
+            <p>The bar goes A → B → C through two mid-air handovers. B and C wait beside their handover zones from the start.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/swap3.gif" width="480" height="269" loading="lazy" alt="Arms A and C swap blocks through a middle zone that holds one block at a time, while B moves its own block.">
+          <figcaption>
+            <div class="log"><code>swap3</code><span>seed 707</span><span>26.2 s</span><span class="ok">success</span></div>
+            <p>A and C swap blocks through zone S, which holds one block at a time, while B carries its own block to the other side.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="split" style="margin-top:36px">
+        <div>
+          <p class="chart-title">Strict successes out of 150 (three-arm test seeds) as each layer is added</p>
+          <div class="chart" role="img" aria-label="Bar chart: LLM only 24, checks and repair 78, MuJoCo dry run 83, more drafts 89, reviewer 91, trim waits 91, code scheduler 120, out of 150.">
+            <div class="row"><span>LLM only</span><div class="track"><div class="fill" style="width:16%"></div></div><span class="val">24</span></div>
+            <div class="row"><span>+ checks, repair</span><div class="track"><div class="fill" style="width:52%"></div></div><span class="val">78</span></div>
+            <div class="row"><span>+ MuJoCo dry run</span><div class="track"><div class="fill" style="width:55.333%"></div></div><span class="val">83</span></div>
+            <div class="row"><span>+ more drafts</span><div class="track"><div class="fill" style="width:59.333%"></div></div><span class="val">89</span></div>
+            <div class="row"><span>+ reviewer</span><div class="track"><div class="fill" style="width:60.667%"></div></div><span class="val">91</span></div>
+            <div class="row"><span>+ trim waits</span><div class="track"><div class="fill" style="width:60.667%"></div></div><span class="val">91</span></div>
+            <div class="row hi"><span>+ code scheduler</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="val">120</span></div>
+            <div class="axis"><span></span><div><span>0</span><span>50</span><span>100</span><span>150</span></div><span></span></div>
+          </div>
+          <p class="chart-note">The reviewer adds only two successes, but it cut wrong plans that reached the arms from 30 to 0.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Task</th><th class="num">4B planner</th><th>What fixed it</th></tr></thead>
+            <tbody>
+              <tr><td><code>stack3</code></td><td class="num">45/50</td><td>code scheduler</td></tr>
+              <tr><td><code>relay3</code></td><td class="num">45/50</td><td>model writes requirements, code compares (from 36)</td></tr>
+              <tr><td><code>swap3</code></td><td class="num">30/50</td><td>code searches step orders (from 3)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concurrent">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Same plan, two ways to run it</div>
+          <h2>Working at the same time</h2>
+        </div>
+        <p>At first only one arm was busy 74 % of the time in <code>stack3</code>, even with the best plan. The cause was execution: every step ended at home and waited for whole earlier steps. Now an arm stops where it is, the next arm starts as soon as the space is free, and skills report progress (grasped, lifted, released) so a partner can move early.</p>
+      </div>
+      <div class="grid two">
+        <figure class="clip">
+          <img src="media/stack3-step.gif" width="480" height="269" loading="lazy" alt="Step by step: the three arms build the tower one after another, returning home between steps.">
+          <figcaption>
+            <div class="log"><code>stack3</code><span>seed 703</span><span>step by step</span><span>22.1 s</span></div>
+            <p>The same plan executed step by step. Each arm goes home before the next one starts.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/stack3.gif" width="480" height="269" loading="lazy" alt="Concurrent: the three arms overlap their motions and finish the same tower much sooner.">
+          <figcaption>
+            <div class="log"><code>stack3</code><span>seed 703</span><span>concurrent</span><span class="ok">12.6 s</span></div>
+            <p>The same plan executed concurrently: 43 % less time on this seed.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div style="margin-top:36px">
+        <p class="chart-title">Time saved by concurrent execution, same plans, seeds 700–719</p>
+        <div class="chart" role="img" aria-label="Bar chart of time saved: stack3 39%, twist2 36%, relay3 33%, relay 31%, swap3 31%, distractor 29%, handover 28%, blocked 28%, shapes3 16%, slip 12%, conveyor4 3%, carry2 2%.">
+          <div class="row hi"><span><code>stack3</code></span><div class="track"><div class="fill" style="width:97.5%"></div></div><span class="val">39 %</span></div>
+          <div class="row"><span><code>twist2</code></span><div class="track"><div class="fill" style="width:90%"></div></div><span class="val">36 %</span></div>
+          <div class="row"><span><code>relay3</code></span><div class="track"><div class="fill" style="width:82.5%"></div></div><span class="val">33 %</span></div>
+          <div class="row"><span><code>relay</code></span><div class="track"><div class="fill" style="width:77.5%"></div></div><span class="val">31 %</span></div>
+          <div class="row"><span><code>swap3</code></span><div class="track"><div class="fill" style="width:77.5%"></div></div><span class="val">31 %</span></div>
+          <div class="row"><span><code>distractor</code></span><div class="track"><div class="fill" style="width:72.5%"></div></div><span class="val">29 %</span></div>
+          <div class="row"><span><code>handover</code></span><div class="track"><div class="fill" style="width:70%"></div></div><span class="val">28 %</span></div>
+          <div class="row"><span><code>blocked</code></span><div class="track"><div class="fill" style="width:70%"></div></div><span class="val">28 %</span></div>
+          <div class="row"><span><code>shapes3</code></span><div class="track"><div class="fill" style="width:40%"></div></div><span class="val">16 %</span></div>
+          <div class="row"><span><code>slip</code></span><div class="track"><div class="fill" style="width:30%"></div></div><span class="val">12 %</span></div>
+          <div class="row"><span><code>conveyor4</code></span><div class="track"><div class="fill" style="width:7.5%"></div></div><span class="val">3 %</span></div>
+          <div class="row"><span><code>carry2</code></span><div class="track"><div class="fill" style="width:5%"></div></div><span class="val">2 %</span></div>
+          <div class="axis"><span></span><div><span>0</span><span>10</span><span>20</span><span>30</span><span>40 %</span></div><span></span></div>
+        </div>
+        <p class="chart-note">The conveyor is paced by the belt, and in the tray carry both arms already move together, so there is little left to overlap.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hard">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">2–4 arms</div>
+          <h2>Tasks one arm cannot do</h2>
+        </div>
+        <p>Each of these needed its physics fixed first (contact priority on the belt, a stiffer cap thread, compliant arms for the carry) and then one coordination rule: hand on only when the receiver is ready, leave room for the twisting hand, claim a cube late, lift on a shared clock.</p>
+      </div>
+      <div class="grid two">
+        <figure class="clip">
+          <img src="media/shapes3.gif" width="480" height="269" loading="lazy" alt="Three arms insert shaped blocks into matching holes of a sorter box, passing some blocks over the lid.">
+          <figcaption>
+            <div class="log"><code>shapes3</code><span>seed 706</span><span>33.3 s</span><span class="ok">success</span></div>
+            <p>Shaped blocks go into the matching holes of a sorter box, with 2.5 mm clearance. A block an arm cannot reach is passed over on the box lid.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/twist2.gif" width="480" height="269" loading="lazy" alt="Arm B holds the bottle's handle and turns it back while arm A twists the cap off.">
+          <figcaption>
+            <div class="log"><code>twist2</code><span>seed 718</span><span>18.3 s</span><span class="ok">success</span></div>
+            <p>The bottle stands in a socket: it can spin but not slide. Each time A twists, B turns the bottle back by its handle, so each twist goes further. A puts the cap on the pad.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/conveyor4.gif" width="480" height="269" loading="lazy" alt="Four arms along a moving belt pick cubes and sort them by colour into bins.">
+          <figcaption>
+            <div class="log"><code>conveyor4</code><span>seed 706</span><span>59.3 s</span><span class="ok">success</span><span>4× speed</span></div>
+            <p>Four arms take cubes off a moving belt and sort them by colour into bins. An arm claims a cube only about 4.3 s before it can reach it, so the earliest catch wins.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/carry2.gif" width="480" height="269" loading="lazy" alt="Two arms lift and carry a tray with a cup on it together.">
+          <figcaption>
+            <div class="log"><code>carry2</code><span>seed 702</span><span>19.1 s</span><span class="ok">success</span></div>
+            <p>B puts the cup in the middle of the tray, then both arms lift, carry and set it down on a shared clock with soft joints, so they do not pull against each other.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <div><b>0/20 → 19/20</b><span><code>carry2</code> without and with the shared clock and compliant arms (fresh seeds)</span></div>
+        <div><b>30.2 → 22.7 s</b><span><code>twist2</code> when the holding hand counter-rotates the bottle</span></div>
+        <div><b>59.6 s</b><span><code>conveyor4</code> on fresh seeds with late claims, against a 55.5 s lower bound</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="open-table">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">4 arms on 2 rails</div>
+          <h2>The open table</h2>
+        </div>
+        <p>No fixed task: people place or remove objects at any time and say one sentence. The arms ride servo carriages on two rails around a 3 × 3 grid of zones. Here the LLM only translates the sentence into requirements, and code finds the plan (B4); reach, collision checks and reservations all follow the carriage.</p>
+      </div>
+      <div class="grid two">
+        <figure class="clip">
+          <img src="media/opentable.gif" width="480" height="269" loading="lazy" alt="Four arms on two rails move a bar, stack a cube, place a cube on a pad and move a can, all at once.">
+          <figcaption>
+            <div class="log"><code>opentable</code><span>4 requests</span><span>31.7 s</span><span class="ok">success</span><span>3.5× speed</span></div>
+            <p>Purple bar to the back left, red cube onto the big yellow cube, green cube onto the white pad, orange can to the front right, from one instruction.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/opentable-lego.gif" width="480" height="269" loading="lazy" alt="On the open table, arms stack three bricks on a blue baseplate, seen from behind the back rail.">
+          <figcaption>
+            <div class="log"><code>opentable</code><span>brick task 108</span><span>27.0 s</span><span class="ok">success</span><span>3.5× speed</span></div>
+            <p>Stack three bricks on the blue baseplate, bottom to top. Seen from behind the back rail, since from the front the arms hide the tower.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div style="margin-top:28px">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Zero-shot instructions (local <code>qwen3.5:4b</code>)</th><th class="num">B4: LLM translates, code plans</th><th class="num">L3: LLM writes the plan</th></tr></thead>
+            <tbody>
+              <tr><td>Main set</td><td class="num"><strong>11/11</strong></td><td class="num">8/11</td></tr>
+              <tr><td>Hard set (exclusions, swaps, English, nicknames)</td><td class="num"><strong>6/8</strong></td><td class="num">–</td></tr>
+              <tr><td>Demo phrasing, development</td><td class="num">11/18 → <strong>17/18</strong></td><td class="num">–</td></tr>
+              <tr><td>Demo phrasing, held out (run once)</td><td class="num"><strong>8/10</strong></td><td class="num">–</td></tr>
+              <tr><td>Random open tasks (rule decider)</td><td class="num"><strong>40/40</strong></td><td class="num">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bricks">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">3 arms · Duplo bricks</div>
+          <h2>Bricks that snap</h2>
+        </div>
+        <p>MuJoCo has no snap-fit model. Geometry alone held 0.018 N, about the brick's own weight. A brick now locks with a weld when it is pressed with at least 1 N within 4 mm of its target, holds 3.05 N with 0.02 mm creep, and breaks above 3 N per stud. Before pressing, the arm corrects its aim to within 0.8 mm.</p>
+      </div>
+      <div class="grid two">
+        <figure class="clip">
+          <img src="media/lego-bridge.gif" width="480" height="269" loading="lazy" alt="Two arms snap two piers onto the baseplate at the same time while the third arm waits with the deck and then lays it across.">
+          <figcaption>
+            <div class="log"><code>lego_bridge</code><span>seed 122</span><span>19.3 s</span><span class="ok">success</span></div>
+            <p>Two arms press the piers onto the baseplate at the same time while the third waits with the deck, then lays it across both.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="media/lego-wall.gif" width="480" height="269" loading="lazy" alt="Three arms build a two-layer wall with staggered joints.">
+          <figcaption>
+            <div class="log"><code>lego_wall</code><span>seed 108</span><span>27.3 s</span><span class="ok">success</span></div>
+            <p>A two-layer wall with staggered joints. The bottom bricks go down in parallel; the top waits until the bottom has locked.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <div><b>30/30</b><span>bridge and wall in every setting on fresh seeds; serial to concurrent, bridge 31.0 → 19.5 s and wall 45.8 → 27.8 s</span></div>
+        <div><b>0/20 → 20/20</b><span>the bridge in the task's own words, after code checks what the model wrote and asks once more about the gaps</span></div>
+        <div><b>35/60 → 50/60</b><span>unseen phrasings at the brick station with the same checks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">4 arms · conveyor · edge device</div>
+          <h2>MAROC-Build</h2>
+        </div>
+        <p>A separate rewrite of brick assembly for an 8 GB Jetson Orin Nano. In the slow loop, one LLM call writes a 3D blueprint (size, colour, stud position and orientation of each brick), a validator checks it in under a millisecond, and it becomes a bill of materials and a build order. The fast loop runs at 50 Hz with no LLM calls.</p>
+      </div>
+      <figure class="clip wide">
+        <img src="media/maroc-build.gif" width="720" height="270" loading="lazy" alt="Two views of the MAROC-Build cell: four arms on pedestals pick bricks off a moving conveyor and build a small bridge on an 8 by 8 baseplate.">
+        <figcaption>
+          <div class="log"><code>maroc-build run</code><span>bridge demo</span><span>104.2 s</span><span class="ok">3/3 bricks seated</span><span>10× speed</span></div>
+          <p>"Use two blue 2×2 bricks as piers with a gap between them, and lay a red 2×4 across them." The belt never stops and feeds random bricks; the front arms catch the ones the blueprint needs and snap them in or stage them on a buffer, and the back arms finish from the buffers. No missed catches and no failed placements.</p>
+        </figcaption>
+      </figure>
+      <div style="margin-top:28px">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Blueprint model (cloud API)</th><th class="num">Valid</th><th class="num">Semantic pass</th><th class="num">First try</th><th class="num">Avg latency</th></tr></thead>
+            <tbody>
+              <tr><td>Claude Haiku 5.5</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">6.43 s</td></tr>
+              <tr><td>Qwen4-35B-A3B</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">9/10</td><td class="num">7.75 s</td></tr>
+              <tr><td>DeepSeek Flash</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">8/10</td><td class="num">12.14 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">Ten Chinese and English build tasks on the 8 × 8 baseplate, up to four layers: bridge, arch, stairs, pyramid, L-corner, staggered walls and more.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Every clip is a MuJoCo 3.17 simulation of SO101 arms, re-rendered from a recorded episode with CPU software rendering. Times are simulated seconds; the tag in each clip's corner shows the seed and the playback speed (2.5× unless marked).</p>
+    <p>A seed is one random layout. "Fresh seeds" were never used while developing the method they test.</p>
+  </div>
+</footer>
